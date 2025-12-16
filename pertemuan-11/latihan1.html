@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM manipulation</title>
+</head>
+<body>
+    <p id="teks">halo semuanya</p>
+    <button onclick="ubahteks()">ubah teks</button>
+    <button onclick="ubahwarna()">ubah warna</button>
+    <button onclick="sembunyikan()">sembunyikan</button>
+    <button onclick="tampilkan()">tampilkan</button>
+
+    <script>
+        function ubahteks() {
+            document.getElementById("teks").innerHTML = "<b>teks sudah diubah</b>";
+        }
+        function ubahwarna() {
+            document.getElementById("teks").style.color = "red";
+        }
+        function sembunyikan() {
+            document.getElementById("teks").style.display = "none";
+        }
+        function tampilkan() {
+            document.getElementById("teks").style.display = "block";
+        }
+    </script>
+</body>
+</html>

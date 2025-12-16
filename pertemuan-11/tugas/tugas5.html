@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifikasi Animasi Chaining</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #notif {
+            width: 300px;
+            padding: 15px;
+            background-color: gray;
+            color: white;
+            border-radius: 8px;
+            display: none;
+        }
+
+        button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="showNotif">Tampilkan Notifikasi</button>
+
+    <br><br>
+
+    <div id="notif">
+        🔔 Notifikasi berhasil ditampilkan!
+    </div>
+
+    <script>
+        $("#showNotif").click(function() {
+
+            $("#notif")
+                .css("background-color", "blue")   // Ubah warna
+                .fadeIn(500)                        // Fade In
+                .slideDown(500)                     // Slide Down
+                .delay(3000)                        // Tunggu 3 detik
+                .slideUp(500)                       // Slide Up
+                .fadeOut(500);                      // Fade Out
+
+        });
+    </script>
+
+</body>
+</html>

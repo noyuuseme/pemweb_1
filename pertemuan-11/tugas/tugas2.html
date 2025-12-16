@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Sederhana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #todo-container {
+            width: 300px;
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 10px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px;
+            width: 140px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>To-Do List</h2>
+
+    <div id="todo-container">
+        <input type="text" id="todoInput" placeholder="Tulis kegiatan...">
+        <br><br>
+
+        <button onclick="tambahTodo()">Tambah</button>
+        <button onclick="hapusTerakhir()">Hapus Terakhir</button>
+
+        <ul id="todoList"></ul>
+    </div>
+
+    <script>
+        function tambahTodo() {
+            let input = document.getElementById("todoInput").value;
+
+            if (input.trim() === "") {
+                alert("Isi dulu kegiatannya!");
+                return;
+            }
+
+            // Buat elemen <li> baru
+            let itemBaru = document.createElement("li");
+            itemBaru.textContent = input;
+
+            // Masukkan <li> ke dalam <ul>
+            document.getElementById("todoList").appendChild(itemBaru);
+
+            // Kosongkan input
+            document.getElementById("todoInput").value = "";
+        }
+
+        function hapusTerakhir() {
+            let list = document.getElementById("todoList");
+            
+            if (list.lastChild) {
+                list.removeChild(list.lastChild);
+            } else {
+                alert("Tidak ada item untuk dihapus!");
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tugas 1 - Biodata Dinamis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #biodata {
+            border: 2px solid #444;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        button {
+            margin: 5px 0;
+            width: 200px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Biodata Mahasiswa</h2>
+
+    <div id="biodata">
+        <img id="foto" src="pp.jpeg" alt="Foto Profil"><br><br>
+
+        <p id="nama">Nama: <b>Muhammad Luthfi Nurul Iman</b></p>
+        <p id="nim">NIM: <b>0110125071</b></p>
+        <p id="prodi">Program Studi: <b>Sistem Informasi</b></p>
+    </div>
+
+    <br>
+
+    <button onclick="ubahNama()">Ubah Nama</button><br>
+    <button onclick="ubahProdi()">Ubah Program Studi</button><br>
+    <button onclick="gantiFoto()">Ganti Foto</button><br>
+    <button onclick="sembunyikan()">Sembunyikan Biodata</button><br>
+    <button onclick="tampilkan()">Tampilkan Biodata</button><br>
+
+    <script>
+        function ubahNama() {
+            let namaBaru = prompt("Masukkan nama baru:");
+            if (namaBaru) {
+                document.getElementById("nama").innerHTML = "Nama: <b>" + namaBaru + "</b>";
+            }
+        }
+
+        function ubahProdi() {
+            let prodiBaru = prompt("Masukkan Program Studi baru:");
+            if (prodiBaru) {
+                document.getElementById("prodi").innerHTML = "Program Studi: <b>" + prodiBaru + "</b>";
+            }
+        }
+
+        function gantiFoto() {
+            let fotoBaru = prompt("Masukkan URL foto baru:");
+            if (fotoBaru) {
+                document.getElementById("foto").setAttribute("src", fotoBaru);
+            }
+        }
+
+        function sembunyikan() {
+            document.getElementById("biodata").style.display = "none";
+        }
+
+        function tampilkan() {
+            document.getElementById("biodata").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
